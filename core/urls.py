@@ -27,6 +27,13 @@ def serve_react(request):
         return FileResponse(open(index_file, 'rb'), content_type='text/html')
     return HttpResponse('Frontend build not found. Run `npm run build` in frontend.', status=501)
 
+
+def serve_frontend_asset(request, path):
+    asset_path = os.path.join(frontend_build, path)
+    if os.path.exists(asset_path):
+        return static_serve(request, path, document_root=frontend_build)
+    return HttpResponse('Asset not found.', status=404)
+
 urlpatterns = [
     path('admin/', admin.site.urls),
     
@@ -41,8 +48,8 @@ urlpatterns = [
     # API endpoints
     path('api/', include(router.urls)),
     
-    # Serve static assets from React build
-    re_path(r'^assets/(?P<path>.*)$', static_serve, {'document_root': os.path.join(frontend_build, 'assets')}),
+    # Serve frontend build files and root-level static assets
+    re_path(r'^(?P<path>.*\.(?:js|css|svg|png|json|ico|txt|xml|webmanifest|woff2|woff))$', serve_frontend_asset),
     
     # Root path - serve React
     path('', serve_react, name='index'),
