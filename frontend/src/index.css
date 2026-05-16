@@ -1,0 +1,18 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-surface-900 text-surface-50 font-sans antialiased selection:bg-cyan-400 selection:text-slate-950;
+  }
+}
+
+@layer utilities {
+  .glass {
+    @apply bg-white/10 backdrop-blur-md border border-white/10;
+  }
+  .glass-dark {
+    @apply bg-surface-900/90 backdrop-blur-xl border-r border-surface-800;
+  }
+}
